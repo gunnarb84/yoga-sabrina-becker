@@ -43,7 +43,7 @@ final class RecordPayment extends Component
 
         $this->activityId = $prefill->aktivitaet_id;
         $this->amount = $prefill->betrag;
-        $this->paidAt = now()->format('Y-m-d\TH:i');
+        $this->paidAt = now()->format('Y-m-d');
         $this->recipient = $prefill->empfaenger;
     }
 

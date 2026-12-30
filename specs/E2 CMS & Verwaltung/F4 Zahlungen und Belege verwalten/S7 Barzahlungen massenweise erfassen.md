@@ -17,7 +17,8 @@ bestehen; Anmeldungen, die inzwischen bereits bezahlt sind, werden übersprungen
 
 ## Akzeptanzkriterien
 - Der Vorgang `RecordCashPaymentBatch` nimmt eine Veranstaltung und je Anmeldung einen
-  „bezahlt"-Vermerk mit Zahlungszeitpunkt entgegen.
+  „bezahlt"-Vermerk mit Zahlungsdatum (ohne Uhrzeit, mit dem heutigen Datum vorbelegt)
+  entgegen; der `CashReceipt` trägt dieses Zahlungsdatum als Ausstellungsdatum.
 - Die Abfrage `ListOpenCashRegistrations` liefert alle Anmeldungen einer Veranstaltung
   mit Zahlungsart `Bar`, Status `Bestätigt` und ohne erfasste Zahlung.
 - Für jede angehakte Anmeldung erzeugt `RecordCashPaymentBatch` eine `Payment` mit der

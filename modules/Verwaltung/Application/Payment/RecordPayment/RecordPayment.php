@@ -77,7 +77,9 @@ final readonly class RecordPayment
                 'anmeldung_id' => $registration->id,
                 'methode' => $request->method,
                 'betrag' => $request->amount,
-                'bezahlt_am' => $request->paidAt ?? now(),
+                'bezahlt_am' => $request->paidAt !== null
+                    ? Carbon::parse($request->paidAt)->startOfDay()
+                    : now()->startOfDay(),
             ]);
 
             $payment->save();
@@ -156,9 +158,14 @@ final readonly class RecordPayment
         $receipt = new CashReceipt([
             'nummer' => $number,
             'zahlung_id' => $payment->id,
-            'ausgestellt_am' => $request->issuedAt !== null
-                ? Carbon::parse($request->issuedAt)
-                : now(),
+            // Der Beleg trägt das vorgegebene Ausstellungsdatum (Nachpflege),
+            // sonst das erfasste Zahlungsdatum — so lassen sich Bareinnahmen
+            // auch nachträglich mit dem richtigen Tag erfassen.
+            'ausgestellt_am' => match (true) {
+                $request->issuedAt !== null => Carbon::parse($request->issuedAt)->startOfDay(),
+                $request->paidAt !== null => Carbon::parse($request->paidAt)->startOfDay(),
+                default => now()->startOfDay(),
+            },
             'empfaenger' => $request->recipient,
             'betrag' => $payment->betrag,
         ]);

@@ -36,7 +36,7 @@
                                     <td>{{ $item['empfaenger'] }}</td>
                                     <td style="text-align:right">{{ number_format((float) $item['betrag'], 2, ',', '.') }} {{ $item['waehrung'] }}</td>
                                     <td>
-                                        <input type="datetime-local" wire:model="items.{{ $index }}.paidAt" class="au-field__input" aria-label="Zahlungsdatum für {{ $item['empfaenger'] }}">
+                                        <input type="date" wire:model="items.{{ $index }}.paidAt" class="au-field__input" aria-label="Zahlungsdatum für {{ $item['empfaenger'] }}">
                                     </td>
                                 </tr>
                             @endforeach

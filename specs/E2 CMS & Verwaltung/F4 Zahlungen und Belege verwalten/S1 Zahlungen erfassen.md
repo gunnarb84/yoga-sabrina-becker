@@ -22,5 +22,7 @@ Anmeldung erstellt.
   existiert.
 - `RecordCashPayment` scheitert mit `ALREADY_PAID`, wenn bereits eine Zahlung erfasst wurde.
 - Der Zahlungsstatus der Anmeldung wird auf „bezahlt" gesetzt.
+- Zahlung und `CashReceipt` tragen das in der Maske eingegebene Zahlungsdatum (ohne
+  Uhrzeit, mit dem heutigen Datum vorbelegt), auch wenn es in der Vergangenheit liegt.
 - Die Bareinnahmenliste zeigt alle `CashReceipt` mit Datum, Nummer, Empfänger und Betrag
   (siehe S5).

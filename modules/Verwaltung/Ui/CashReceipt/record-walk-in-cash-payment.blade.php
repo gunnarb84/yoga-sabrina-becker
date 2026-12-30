@@ -49,7 +49,7 @@
 
                 <label class="au-field">
                     <span class="au-field__label">Zahlungsdatum</span>
-                    <input type="datetime-local" wire:model="paidAt" class="au-field__input" required>
+                    <input type="date" wire:model="paidAt" class="au-field__input" required>
                 </label>
             </div>
 

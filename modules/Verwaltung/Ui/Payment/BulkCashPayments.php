@@ -81,7 +81,7 @@ final class BulkCashPayments extends Component
                 'betrag' => $row->betrag,
                 'waehrung' => $row->waehrung,
                 'selected' => false,
-                'paidAt' => now()->format('Y-m-d\TH:i'),
+                'paidAt' => now()->format('Y-m-d'),
             ];
         }
     }

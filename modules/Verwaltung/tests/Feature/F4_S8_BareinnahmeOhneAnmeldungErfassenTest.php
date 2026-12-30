@@ -106,6 +106,23 @@ it('creates participant, registration, cash payment and receipt in one go', func
     expect($receipt->ausgestellt_am->format('Y-m-d'))->toBe('2026-09-10');
 });
 
+it('dates the receipt with the entered date when recording a past cash income', function (): void {
+    $result = $this->operation->execute(new RecordWalkInRequest(
+        activityId: $this->activity->id,
+        firstName: 'Nora',
+        lastName: 'Nacherfasst',
+        email: null,
+        amount: '20.00',
+        paidAt: '2026-07-03',
+    ));
+
+    expect($result->isSuccess())->toBeTrue();
+
+    $receipt = CashReceipt::findById($result->unwrap()->documentId);
+    expect($receipt->ausgestellt_am->format('Y-m-d'))->toBe('2026-07-03');
+    expect($receipt->nummer)->toBe('2026-00001');
+});
+
 it('fails with ACTIVITY_NOT_FOUND for an unknown activity', function (): void {
     $result = $this->operation->execute(new RecordWalkInRequest(
         activityId: '00000000-0000-0000-0000-000000000000',
@@ -391,7 +408,7 @@ it('fails with RECEIPT_NUMBER_TAKEN for an already used number', function (): vo
 it('offers all activities and a free amount with today prefilled in the form', function (): void {
     $component = Livewire::test(RecordWalkInCashPaymentComponent::class);
 
-    expect($component->get('paidAt'))->toBe('2026-09-10T15:00');
+    expect($component->get('paidAt'))->toBe('2026-09-10');
     expect($component->get('issuedAt'))->toBe('2026-09-10');
 
     $activities = $component->get('activities');

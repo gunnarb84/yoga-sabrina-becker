@@ -48,7 +48,8 @@ der Nummernkreis läuft automatisch hinter der höchsten vorgegebenen Nummer wei
 - Der Menüpunkt „Bareinnahme erfassen" ist unter der Modulgruppe „Verwaltung" erreichbar
   (siehe `guidelines/_Menüstruktur.md`).
 - In der Erfassungsmaske lässt sich eine Veranstaltung aus allen Veranstaltungen auswählen
-  und der Betrag frei erfassen; das Erfassungsdatum ist mit dem heutigen Datum vorbelegt.
+  und der Betrag frei erfassen; das Erfassungsdatum (Zahlungsdatum, ohne Uhrzeit) ist mit
+  dem heutigen Datum vorbelegt und lässt sich auch auf einen vergangenen Tag setzen.
 
 ### Nachpflege handschriftlicher Belege
 - Mit eingeschalteter Nachpflege erstellt `RecordWalkInCashPayment` den `CashReceipt` mit
@@ -58,7 +59,7 @@ der Nummernkreis läuft automatisch hinter der höchsten vorgegebenen Nummer wei
 - Die vorgegebene Belegnummer ist eindeutig; bei einer bereits vergebenen Nummer scheitert
   der Vorgang mit dem Fehlercode `RECEIPT_NUMBER_TAKEN`.
 - Mit eingeschalteter Nachpflege trägt der Beleg das vorgegebene Ausstellungsdatum;
-  ohne Nachpflege das Erfassungsdatum.
+  ohne Nachpflege das in der Maske eingegebene Erfassungsdatum (nicht den Tag der Eingabe).
 - Eine vorgegebene Belegnummer setzt den Stand ihres Nummernkreises mindestens auf ihre
   Nummer, sodass nachfolgende Belege hinter ihr fortlaufend weiterzählen.
 

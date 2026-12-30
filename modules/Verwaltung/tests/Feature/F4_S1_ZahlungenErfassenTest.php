@@ -13,6 +13,8 @@ declare(strict_types=1);
  * - RecordCashPayment scheitert mit ALREADY_PAID, wenn bereits eine Zahlung erfasst wurde.
  * - Der Zahlungsstatus der Anmeldung wird auf „bezahlt" gesetzt.
  * - Bei Überweisungen wird die Rechnung bereits bei der Anmeldung erstellt.
+ * - Zahlung und Beleg tragen das erfasste Zahlungsdatum (ohne Uhrzeit), auch wenn
+ *   es in der Vergangenheit liegt.
  */
 
 use Carbon\Carbon;
@@ -207,4 +209,30 @@ it('fails when trying to record a transfer payment directly', function (): void 
 
     expect($result->isFailure())->toBeTrue();
     expect($result->error()['code'])->toBe('payment.method_not_supported');
+});
+
+it('dates payment and receipt with the entered payment date, not today', function (): void {
+    $participant = TestFactory::createParticipant(email: 'nach@example.com');
+    $registration = (new RegisterParticipant(app(NextNumber::class)))->execute(new RegisterRequest(
+        activityId: $this->activity->id,
+        participantId: $participant->id,
+        paymentMethod: 'bar',
+    ));
+
+    $record = new RecordPayment(app(NextNumber::class), new GenerateCashReceiptPdf(new AmountInWords()), new SendOutboundMessage());
+    $result = $record->execute(new RecordPaymentRequest(
+        registrationId: $registration->unwrap()->registrationId,
+        method: PaymentMethod::Cash->value,
+        amount: '45.00',
+        paidAt: '2026-08-14',
+        recipient: 'Max Mustermann',
+    ));
+
+    expect($result->isSuccess())->toBeTrue();
+
+    $payment = Payment::findById($result->unwrap()->paymentId);
+    expect($payment->bezahlt_am->format('Y-m-d H:i'))->toBe('2026-08-14 00:00');
+
+    $receipt = CashReceipt::findById($result->unwrap()->documentId);
+    expect($receipt->ausgestellt_am->format('Y-m-d H:i'))->toBe('2026-08-14 00:00');
 });

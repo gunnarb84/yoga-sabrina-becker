@@ -149,6 +149,19 @@ it('records payments and gapless receipts for every selected registration', func
     expect($zweiteNeu->zahlungsstatus)->toBe(RegistrationPaymentStatus::Paid);
 });
 
+it('dates each receipt with the payment date entered for its row', function (): void {
+    $activity = TestFactory::createActivity(maxParticipants: 4);
+    $erste = legeAnmeldungAn($activity, 'erste@example.com', 'bar');
+
+    $result = massenVorgang()->execute(new BatchRequest(
+        $activity->id,
+        [new BatchItem($erste->id, '2026-08-20')],
+    ));
+
+    expect($result->isSuccess())->toBeTrue();
+    expect(CashReceipt::first()->ausgestellt_am->format('Y-m-d'))->toBe('2026-08-20');
+});
+
 it('fails with ACTIVITY_NOT_FOUND for an unknown activity', function (): void {
     $result = massenVorgang()->execute(new BatchRequest(
         '00000000-0000-0000-0000-000000000000',

@@ -29,7 +29,7 @@ Kostenlose Anmeldungen erhalten keine Barquittung und keine E-Mail.
 2. Wählen Sie bei der Anmeldung der Teilnehmerin/des Teilnehmers **Zahlung erfassen**.
    Der vorgeschlagene Betrag ist der Preis der Veranstaltung.
 3. Prüfen Sie **Zahlungsdatum** und **Empfänger/in**, passen Sie sie bei Bedarf an, und
-   wählen Sie **Zahlung speichern**.
+   wählen Sie **Zahlung speichern**. Der Beleg trägt das eingegebene Zahlungsdatum.
 
 Die Anmeldung erhält den Zahlungsstatus **bezahlt**, der Beleg entsteht, und die
 Barquittung wird per E-Mail versendet.
@@ -43,6 +43,9 @@ Für Kundinnen und Kunden, die nicht über die Webseite angemeldet waren (Laufku
    erfassen Sie den **Betrag** frei. Die E-Mail-Adresse ist optional — ohne sie
    entsteht nur der Beleg mit PDF-Download, es wird keine E-Mail versendet.
 3. **Zahlungsdatum** ist mit dem heutigen Datum vorbelegt; passen Sie es bei Bedarf an.
+   Eine Uhrzeit wird nicht erfasst. Der Beleg trägt das eingegebene Datum — so können Sie
+   eine Bareinnahme auch nachträglich mit dem richtigen Tag erfassen, etwa wenn ein Beleg
+   verloren gegangen ist.
 4. Wählen Sie **Bareinnahme speichern**. Die Maske legt Teilnehmer/in, Anmeldung und
    Zahlung in einem Schritt an und zeigt die Belegnummer mit einem Link zum Download
    der Barquittung als PDF.
@@ -79,8 +82,8 @@ Für den Zahlungseinzug bei den Terminen einer Veranstaltung:
    Bar-Anmeldungen der Veranstaltung — Anmeldungen mit Rechnung (Überweisung) und
    bereits erfasste Zahlungen fehlen.
 3. Setzen Sie bei allen Anmeldungen, die Sie jetzt bezahlt haben, das Häkchen unter
-   **Bezahlt**. **Zahlungsdatum** ist mit dem aktuellen Zeitpunkt vorausgefüllt und
-   lässt sich je Zeile ändern.
+   **Bezahlt**. **Zahlungsdatum** ist mit dem heutigen Datum vorausgefüllt und
+   lässt sich je Zeile ändern; jeder Beleg trägt das Datum seiner Zeile.
 4. Wählen Sie **Ausgewählte Zahlungen speichern**. Die Meldung bestätigt die Anzahl der
    erfassten Zahlungen; die erfassten Anmeldungen verschwinden aus der Liste und sind in
    der Anmeldungsliste als **bezahlt** markiert.

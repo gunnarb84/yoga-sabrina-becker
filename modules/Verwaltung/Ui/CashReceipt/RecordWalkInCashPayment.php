@@ -48,7 +48,7 @@ final class RecordWalkInCashPayment extends Component
     public function mount(ActivitiesQuery $activitiesQuery): void
     {
         $this->activities = $activitiesQuery->execute();
-        $this->paidAt = now()->format('Y-m-d\TH:i');
+        $this->paidAt = now()->format('Y-m-d');
         $this->issuedAt = now()->format('Y-m-d');
     }
 
@@ -87,7 +87,7 @@ final class RecordWalkInCashPayment extends Component
         $this->lastName = '';
         $this->email = '';
         $this->amount = '';
-        $this->paidAt = now()->format('Y-m-d\TH:i');
+        $this->paidAt = now()->format('Y-m-d');
         $this->nachpflege = false;
         $this->receiptNumber = '';
         $this->issuedAt = now()->format('Y-m-d');
